@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดตามสถานะคำสั่งซื้อ (Dev Mode)</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="sticky-header">
+      <h1><i class="fa-solid fa-truck-fast"></i> Tracking System</h1>
+    </div>
+
+    <div class="header-box-content">
+      <p>ระบบตรวจสอบสถานะคำสั่งซื้อ ร้านกู้ดชาพรี</p>
+      <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+        [ สินค้ากำลังมาไทย ] รอสินค้าเข้าไทย 15-25 วัน หลังส่งออกจากจีน
+      </p>
+    </div>
+
+    <div class="search-wrapper">
+      <div class="input-group">
+        <input type="text" id="fbNameInput" placeholder="พิมพ์ชื่อ Facebook... (เช่น กู้ดชาพรีจีน)">
+        <button onclick="searchOrders()">
+          <i class="fa-solid fa-magnifying-glass"></i> ค้นหาพัสดุ
+        </button>
+      </div>
+      <div id="loader" class="loader"></div>
+    </div>
+
+    <div id="resultHeader" class="result-header">
+      <div class="result-left">
+        <div class="pink-line"></div>
+        <h3 class="result-title">ผลการค้นหา</h3>
+      </div>
+      <div class="count-badge">
+        <span id="resultCount">0</span> รายการ
+      </div>
+    </div>
+
+    <div id="result" class="grid-results"></div>
+    <div id="result" class="grid-results"></div>
+
+    <footer class="fixed-footer">
+      <div style="display: flex; flex-direction: column; justify-content: center;">
+
+        <div style="color: #e11d48; font-size: 0.8rem; font-weight: 600; margin-bottom: 2px;">
+          <i class="fa-solid fa-circle-exclamation"></i> ข้อมูลไม่ถูกต้อง โปรดแจ้งแอดมิน
+        </div>
+
+        <div style="font-size: 0.7rem; color: #94a3b8;">
+          <strong>© GoodChapre</strong>
+        </div>
+
+      </div>
+
+      <div>
+        <a href="https://www.facebook.com/goodchapre" target="_blank">
+          <i class="fa-brands fa-facebook"></i> Contact me
+        </a>
+      </div>
+
+    </footer>
+  </div> ```
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

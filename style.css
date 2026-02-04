@@ -1,0 +1,406 @@
+    /* =========================================
+       ส่วนที่ 1: CSS (ตกแต่งความสวยงาม)
+       ========================================= */
+
+    :root {
+      /* ตัวแปรสีหลัก */
+      --primary: #4f46e5;
+      --secondary: #06b6d4;
+      --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    }
+
+    body {
+      font-family: "Prompt", sans-serif;
+      background-color: #f5f5f5;
+      /* ปรับสีพื้นหลังให้อ่อนลงเล็กน้อยเพื่อให้เข้ากับดีไซน์ใหม่ */
+      margin: 0;
+      padding: 8px 20px;
+      min-height: 100vh;
+      color: #2f4666;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+/* ส่วนหัวที่จะติดหนึบด้านบน */
+.sticky-header {
+    position: fixed;        /* สั่งให้ติดหน้าจอ ไม่เลื่อนตาม */
+    top: 0;                 /* ชิดขอบบนสุด */
+    left: 0;                /* ชิดขอบซ้ายสุด */
+    width: 100%;            /* ความกว้างเต็มจอ */
+    background-color: #fff; /* พื้นหลังสีขาว (จำเป็นต้องใส่ ไม่งั้นตัวหนังสือจะซ้อนกัน) */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* ใส่เงาจางๆ ให้เหมือน Footer */
+    z-index: 1000;          /* ให้ลอยอยู่เหนือทุกอย่าง */
+    padding: 15px 0;        /* เว้นระยะบนล่างให้ดูไม่อึดอัด */
+    text-align: center;     /* จัดตัวหนังสือให้อยู่ตรงกลาง */
+    border-bottom: 1px solid #eee; /* (ทางเลือก) ขีดเส้นบางๆ ด้านล่าง */
+}
+
+/* ปรับแต่ง H1 เล็กน้อย */
+.sticky-header h1 {
+    margin: 0;             /* ลบระยะห่างส่วนเกิน */
+    font-size: 2.0rem;     /* ปรับขนาดตัวอักษรตามชอบ */
+    color: #333;           /* สีตัวอักษร */
+}
+
+/* ส่วนเนื้อหาด้านล่าง (สำคัญ!) */
+.header-box-content {
+    margin-top: 70px;      /* **สำคัญ** ต้องดันลงมาเท่ากับความสูงของส่วนหัว ไม่งั้นข้อความจะโดนบัง */
+    text-align: center;    /* จัดกลางเหมือนเดิม */
+    padding: 10px;
+}
+
+    /* --- กล่องค้นหา (Search Box) --- */
+    .search-wrapper {
+      background: white;
+      border: 1px solid #e2e8f0;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .input-group {
+      display: flex;
+      width: 100%;
+      max-width: 600px;
+      gap: 10px;
+    }
+
+    input {
+      flex: 1;
+      padding: 16px 24px;
+      border-radius: 50px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+      font-family: "Prompt", sans-serif;
+      transition: all 0.3s;
+      background: #f8fafc;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      background: white;
+    }
+
+    button {
+      padding: 16px 30px;
+      border-radius: 50px;
+      border: none;
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: "Prompt", sans-serif;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: #2563eb;
+    }
+
+    /* --- ส่วนหัวข้อผลการค้นหา (แบบใหม่: แถบชมพู + นับรายการ) --- */
+    .result-header {
+      display: none;
+      /* ซ่อนไว้ก่อน โชว์ตอนค้นเจอ */
+      justify-content: space-between;
+      /* ชิดซ้าย-ขวา */
+      align-items: center;
+      margin-bottom: 25px;
+      padding: 0 5px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .result-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      /* ระยะห่างระหว่างขีดกับตัวหนังสือ */
+    }
+
+    /* แถบสีชมพูแนวตั้ง */
+    .pink-line {
+      width: 6px;
+      height: 32px;
+      background-color: #392bff;
+      border-radius: 4px;
+    }
+
+    /* คำว่า "ผลการค้นหา" */
+    .result-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+    }
+
+    /* ป้ายนับจำนวนรายการด้านขวา */
+    .count-badge {
+      background-color: #e2e8f0;
+      /* สีเทาอ่อน */
+      color: #475569;
+      /* สีตัวหนังสือเทาเข้ม */
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 6px 18px;
+      border-radius: 50px;
+      /* ทรงแคปซูล */
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* --- ตารางกริดสำหรับวางการ์ดสินค้า --- */
+    .grid-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+      padding-bottom: 50px;
+    }
+
+    /* --- ดีไซน์การ์ดสินค้า (Order Card) --- */
+    .order-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f1f5f9;
+    }
+
+    .order-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+    }
+
+    .order-id {
+      font-weight: 600;
+      color: #64748b;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+
+    .product-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #f1f5f9;
+      flex-shrink: 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* --- ส่วน Footer ของการ์ด (สถานะ + หมายเหตุ) --- */
+    .card-footer {
+      padding: 15px 20px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-badge {
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .remark-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      width: 100%;
+      box-sizing: border-box;
+      font-size: 0.85rem;
+      color: #64748b;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    /* --- สีสถานะต่างๆ --- */
+    .st-waiting {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .st-ordered {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .st-china-sent {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .st-warehouse {
+      background: #fae8ff;
+      color: #86198f;
+    }
+
+    .st-ontheway {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .st-checking {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .st-shipped {
+      background: #117536;
+      color: #d4ffe4;
+    }
+
+    .st-wait-group {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* --- ส่วนที่เพิ่มใหม่สำหรับวันที่ --- */
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .date-group {
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .date-label {
+      font-size: 0.6rem;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+
+    .date-text {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* --- Fixed Footer (ด้านล่างจอ) --- */
+    .fixed-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 20px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #64748b;
+      box-sizing: border-box;
+    }
+
+    .fixed-footer a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fixed-footer a:hover {
+      color: #2563eb;
+    }
+
+    /* --- Animation --- */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loader {
+      display: none;
+      border: 4px solid #e2e8f0;
+      border-top: 4px solid #3b82f6;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+
+    @keyframes spin {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* --- Responsive (Mobile) --- */
+    @media (max-width: 600px) {
+      .header-box h1 {
+        font-size: 1.8rem;
+      }
+
+      .input-group {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .fixed-footer {
+        font-size: 0.75rem;
+        padding: 10px 15px;
+      }
+    }
